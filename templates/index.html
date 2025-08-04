@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Datos - Airbus380</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        
+        .airbus-blue {
+            background-color: #00205b;
+        }
+        
+        .airbus-light-blue {
+            background-color: #0085ca;
+        }
+        
+        .sidebar-item {
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid white;
+        }
+        
+        .insert-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .insert-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .terminal {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            height: 300px;
+            overflow-y: auto;
+            border-radius: 0.5rem;
+        }
+        
+        .terminal-line {
+            padding: 0.25rem 1rem;
+            border-bottom: 1px solid #334155;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .terminal-line.success {
+            color: #4ade80;
+        }
+        
+        .terminal-line.error {
+            color: #f87171;
+        }
+        
+        .terminal-line.info {
+            color: #60a5fa;
+        }
+        
+        .terminal-line.warning {
+            color: #fbbf24;
+        }
+        
+        .terminal-prompt {
+            color: #a5b4fc;
+        }
+        
+        .terminal-timestamp {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Spinner CSS */
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid #fff;
+            width: 1em;
+            height: 1em;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 0.5em;
+        }
+
+        @-webkit-keyframes spin {
+            0% { -webkit-transform: rotate(0deg); }
+            100% { -webkit-transform: rotate(360deg); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="flex h-screen">
+        <div class="airbus-blue w-64 flex flex-col text-white shadow-lg">
+            <div class="p-6 border-b border-blue-800">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21.5 15.5H18.5L13.5 20.5H6.5C5.4 20.5 4.5 19.6 4.5 18.5C4.5 17.4 5.4 16.5 6.5 16.5H12.5L17.5 11.5H21.5C22.05 11.5 22.5 11.95 22.5 12.5V14.5C22.5 15.05 22.05 15.5 21.5 15.5Z" fill="white"/>
+                        <path d="M14.5 5.5H12.5L7.5 10.5H3.5C2.95 10.5 2.5 10.05 2.5 9.5V7.5C2.5 6.95 2.95 6.5 3.5 6.5H6.5L11.5 1.5H14.5C15.6 1.5 16.5 2.4 16.5 3.5C16.5 4.6 15.6 5.5 14.5 5.5Z" fill="white"/>
+                    </svg>
+                    <h1 class="text-xl font-bold">Airbus380</h1>
+                </div>
+            </div>
+            <div class="flex flex-col flex-grow py-4">
+                <p class="px-6 py-2 text-xs text-gray-400 uppercase">Tablas de datos</p>
+                <button class="sidebar-item active flex items-center px-6 py-3" data-target="insercion">
+                    <span class="text-xl mr-3">⚡</span>
+                    <span>Inserción Masiva</span>
+                </button>
+            </div>
+            <div class="p-6 border-t border-blue-800">
+                <div class="flex items-center text-sm">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Versión 1.0.0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white shadow-sm z-10">
+                <div class="px-6 py-4">
+                    <h1 class="text-2xl font-bold text-gray-800">Generador de Datos - Airbus380</h1>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+                <div id="insercion-panel" class="panel fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center mb-6">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                    <span class="text-2xl">⚡</span>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-semibold text-gray-800">Inserción Masiva</h2>
+                                    <p class="text-gray-500">Inserta datos masivamente en las tablas</p>
+                                </div>
+                                <span id="db-status-badge" class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full ml-auto">Cargando estado DB...</span>
+                            </div>
+                            
+                            <div class="bg-blue-50 rounded-lg p-4 mb-6">
+                                <div class="flex items-start">
+                                    <svg class="w-5 h-5 text-blue-500 mt-0.5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <p class="text-sm text-blue-700">Utiliza los botones a continuación para insertar datos masivamente en las tablas. El proceso puede tardar varios minutos dependiendo del volumen de datos.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 gap-4">
+                                <button id="insert-clientes" class="insert-btn bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 font-medium py-4 px-6 rounded-lg shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-xl mr-3">📋</span>
+                                        <span>Insertar 100,000 Clientes</span>
+                                    </div>
+                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg>
+                                </button>
+                                
+                                <button id="insert-vuelos" class="insert-btn bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 font-medium py-4 px-6 rounded-lg shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-xl mr-3">✈️</span>
+                                        <span>Insertar 2,000 Detalles de Vuelo</span>
+                                    </div>
+                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg>
+                                </button>
+                                
+                                <button id="insert-ocupaciones" class="insert-btn bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 font-medium py-4 px-6 rounded-lg shadow-sm flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-xl mr-3">🧍‍♂️</span>
+                                        <span>Insertar 1,000,000 Ocupaciones</span>
+                                    </div>
+                                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-medium text-gray-800">Terminal</h3>
+                                <button id="clear-terminal" class="text-sm text-blue-600 hover:text-blue-800 flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                    Limpiar terminal
+                                </button>
+                            </div>
+                            
+                            <div class="terminal" id="terminal">
+                                <div class="terminal-line">
+                                    <span class="terminal-timestamp">[00:00:00]</span>
+                                    <span class="terminal-prompt">$</span>
+                                    <span>Sistema iniciado. Esperando comandos...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+<script>
+    // --- Referencias DOM ---
+    const terminal = document.getElementById('terminal');
+    const clearTerminalBtn = document.getElementById('clear-terminal');
+    const dbStatusBadge = document.getElementById('db-status-badge');
+
+    // Mapeo de botones para fácil acceso
+    const buttons = {
+        'clientes': document.getElementById('insert-clientes'),
+        'vuelos': document.getElementById('insert-vuelos'),
+        'ocupaciones': document.getElementById('insert-ocupaciones')
+    };
+
+    // --- Funciones de Utilidad para la UI ---
+
+    /**
+     * Agrega una línea al terminal visual en el HTML.
+     * @param {string} message - El mensaje a mostrar.
+     * @param {string} type - Tipo de mensaje para aplicar estilos ('info', 'success', 'error', 'warning').
+     */
+    function addTerminalLine(message, type = 'info') {
+        const now = new Date();
+        const timestamp = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+        
+        const line = document.createElement('div');
+        line.className = `terminal-line ${type}`;
+        line.innerHTML = `
+            <span class="terminal-timestamp">[${timestamp}]</span>
+            <span class="terminal-prompt">$</span>
+            <span>${message}</span>
+        `;
+        
+        terminal.appendChild(line);
+        terminal.scrollTop = terminal.scrollHeight; // Auto-scroll al final
+    }
+
+    /**
+     * Muestra una notificación temporal al usuario (puedes expandirla con Toastr, etc.).
+     * Por ahora, solo imprime en la consola del navegador.
+     * @param {string} message - Mensaje de la notificación.
+     * @param {string} type - Tipo de notificación ('success', 'error', 'info', 'warning').
+     */
+    function showNotification(message, type) {
+        const notificationStyle = `
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+        `;
+        let backgroundColor;
+
+        switch (type) {
+            case 'success':
+                backgroundColor = '#4ade80'; // Tailwind green-400
+                break;
+            case 'error':
+                backgroundColor = '#f87171'; // Tailwind red-400
+                break;
+            case 'warning':
+                backgroundColor = '#fbbf24'; // Tailwind amber-400
+                break;
+            case 'info':
+            default:
+                backgroundColor = '#60a5fa'; // Tailwind blue-400
+                break;
+        }
+        console.log(`%c${message}`, `${notificationStyle} background-color: ${backgroundColor};`);
+    }
+
+    /**
+     * Actualiza el badge de estado de la conexión a la DB.
+     * @param {string} status - El estado (ej. "Conectado", "Desconectado").
+     * @param {string} colorClass - La clase de color de Tailwind (ej. "green", "red").
+     */
+    function updateDbStatusBadge(status, colorClass) {
+        dbStatusBadge.textContent = status;
+        dbStatusBadge.className = `bg-${colorClass}-100 text-${colorClass}-800 text-xs font-medium px-2.5 py-0.5 rounded-full ml-auto`;
+    }
+
+    // --- Lógica de Interacción con el Backend (FastAPI) ---
+
+    /**
+     * Llama al endpoint de FastAPI para generar datos para una tabla específica.
+     * @param {string} type - El tipo de tabla ('clientes', 'vuelos', 'ocupaciones').
+     * @param {number} count - La cantidad de registros a intentar insertar.
+     */
+    async function generateData(type, count) {
+        const button = buttons[type];
+        const originalContent = button.innerHTML; // Guardar el contenido original del botón
+        
+        button.disabled = true;
+        button.innerHTML = `<span class="spinner"></span> Generando...`; // Mostrar spinner y texto de carga
+        
+        addTerminalLine(`Iniciando inserción de ${count.toLocaleString()} registros en tabla ${type === 'vuelos' ? 'Detalles de Vuelo' : type.charAt(0).toUpperCase() + type.slice(1)}...`, 'info');
+
+        let endpoint = '';
+        if (type === 'clientes') endpoint = '/api/clientes/generate';
+        else if (type === 'vuelos') endpoint = '/api/detalle_vuelos/generate'; // ¡Este es el endpoint para detalle_vuelos!
+        else if (type === 'ocupaciones') endpoint = '/api/ocupaciones/generate';
+        else {
+            addTerminalLine(`❌ Tipo de generación desconocido: ${type}`, 'error');
+            showNotification(`Error: Tipo de generación desconocido.`, 'error');
+            button.disabled = false;
+            button.innerHTML = originalContent;
+            return;
+        }
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ count: count }),
+            });
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (jsonError) {
+                // Si la respuesta no es JSON (ej. error interno del servidor sin JSON)
+                addTerminalLine(`❌ Error al parsear JSON de la respuesta (${response.status}): ${jsonError.message}. La respuesta pudo no ser JSON.`, 'error');
+                showNotification(`Error inesperado del servidor. La respuesta no fue JSON.`, 'error');
+                result = { message: `Respuesta no JSON: ${response.statusText || response.status}`, detail: `La respuesta del servidor no fue JSON válido.` };
+            }
+
+            if (response.ok) {
+                const successMessage = result.message || `${result.inserted_count || count} registros insertados correctamente.`;
+                addTerminalLine(`✅ ${successMessage}`, 'success');
+                showNotification(`${result.inserted_count || count} registros procesados para ${type}.`, 'success');
+                
+                // Mensaje adicional si se pidieron más de los que se insertaron (ej. por restricciones de FK o datos)
+                if (result.requested_count && result.inserted_count !== undefined && result.inserted_count < result.requested_count) {
+                    addTerminalLine(`⚠️ Se solicitaron ${result.requested_count} pero solo se insertaron ${result.inserted_count}. Revise los logs del servidor para más detalles.`, 'warning');
+                } else if (result.inserted_count === 0 && result.requested_count > 0) {
+                     addTerminalLine(`⚠️ No se insertó ningún registro, aunque se solicitaron ${result.requested_count}. Verifique los logs del servidor para la razón.`, 'warning');
+                }
+
+            } else {
+                // Si el servidor devuelve un error (ej. 4xx, 5xx)
+                const errorMsg = result.detail || result.message || `Error del servidor: ${response.status} - ${response.statusText}`;
+                addTerminalLine(`❌ Error al insertar registros para ${type}: ${errorMsg}`, 'error');
+                showNotification(`Error al insertar para ${type}: ${errorMsg}`, 'error');
+            }
+        } catch (error) {
+            // Errores de red (servidor no alcanzable)
+            addTerminalLine(`❌ Error de red o conexión al generar ${type}: ${error.message}. Asegúrese de que el servidor FastAPI esté corriendo.`, 'error');
+            showNotification(`Error de red al generar ${type}. Revise la consola del navegador y la terminal del servidor.`, 'error');
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalContent; // Restaurar el contenido original del botón
+        }
+    }
+
+    /**
+     * Verifica el estado de la conexión a la base de datos a través de un endpoint de FastAPI.
+     */
+    async function checkDbStatus() {
+        try {
+            const response = await fetch('/api/db_status');
+            const data = await response.json();
+            if (response.ok) {
+                updateDbStatusBadge('Conectado', 'green');
+                addTerminalLine(`Estado DB: ${data.status}`, 'success');
+            } else {
+                updateDbStatusBadge('Desconectado', 'red');
+                addTerminalLine(`Estado DB: ${data.status} - ${data.detail || 'Error desconocido'}`, 'error');
+                showNotification(`Alerta: La base de datos está ${data.status}.`, 'warning');
+            }
+        } catch (error) {
+            updateDbStatusBadge('Error de conexión', 'red');
+            addTerminalLine(`Error al verificar estado de DB: ${error.message}. El backend puede no estar disponible.`, 'error');
+            showNotification(`Error: No se pudo verificar el estado de la base de datos.`, 'error');
+        }
+    }
+
+    // --- Event Listeners ---
+
+    // Limpiar terminal
+    clearTerminalBtn.addEventListener('click', () => {
+        terminal.innerHTML = '';
+        addTerminalLine('Terminal limpiada. Esperando comandos...', 'info');
+    });
+
+    // Botones de inserción
+    document.getElementById('insert-clientes').addEventListener('click', () => {
+        generateData('clientes', 100000);
+    });
+    
+    document.getElementById('insert-vuelos').addEventListener('click', () => {
+        generateData('vuelos', 2000);
+    });
+    
+    document.getElementById('insert-ocupaciones').addEventListener('click', () => {
+        generateData('ocupaciones', 1000000);
+    });
+
+    // --- Inicialización ---
+    // Ejecutar al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+        addTerminalLine('Interfaz cargada. Verificando estado de la base de datos...');
+        checkDbStatus(); // Verifica el estado de la DB al cargar
+        // Opcional: verificar estado cada X segundos
+        // setInterval(checkDbStatus, 30000); 
+    });
+
+</script>
+
+</body>
+</html>
